@@ -217,6 +217,8 @@ func (r *VaultSecretReconciler) Reconcile(ctx context.Context, req ctrl.Request)
 
 		// Secret created successfully - requeue only if no version is specified
 		r.updateConditions(ctx, instance, conditionReasonCreated, "Secret was created", metav1.ConditionTrue)
+		metrics.VaultSecretsReconciliationStatus.WithLabelValues(instance.Namespace, instance.Name).Set(1)
+
 		return reconcileResult, nil
 	} else if err != nil {
 		log.Error(err, "Could not create secret")
